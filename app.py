@@ -82,9 +82,24 @@ gleichverteilt beschriftet, rekursiv oder bevorzugte Anlagerung. Gezählt wird m
 Anwendungsbeispiel: Eine Familie mit erfundenen Zahlen, in der jedes Mitglied Kinder bekommt oder nicht. Stirbt der Familienname aus, und wie weit kann ein Stammbaum aus Zufallsregeln in die Tiefe wachsen?
 Alle Daten sind erfunden, die Demo gibt keine Beratung.
 
-Weiter unten: fünf weitere Abschnitte (**🔬 Experiment 2 bis 6**), **🚧 Wo die Annahmen enden** und der Expander **📐 Mathematische Formulierung**.
+Eine Kurzfassung ohne Formeln öffnet „💬 In einfachen Worten“. Weiter unten: fünf weitere Abschnitte (**🔬 Experiment 2 bis 6**), **🚧 Wo die Annahmen enden** und der Expander **📐 Mathematische Formulierung**.
 """
 )
+
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/galton-watson-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Die Demo zeigt einen **Verzweigungsprozess**: Jede Person bekommt unabhängig von den anderen null, ein oder mehrere Kinder, und für alle gilt dieselbe Verteilung. Gefragt ist, ob der Familienname irgendwann ausstirbt. Das Mittel der Kinderzahl allein entscheidet das nicht: Bei gleichem Mittel hängt die **Aussterbewahrscheinlichkeit** davon ab, wie sich die Kinderzahlen verteilen.
+
+Hat jede Person im Mittel genau ein Kind, stirbt der Name nach der Lehrbuchaussage aus (außer wenn jede Person sicher genau ein Kind bekommt), aber sehr langsam. Eine Simulation bis zu einer festen Generation sieht davon nur den Teil, der bis dahin schon ausgestorben ist.
+
+Im zweiten Teil geht es um die **Höhe** eines Zufallsbaums. Ein Zufallsbaum hat erst eine Höhe, wenn die Regel dabeisteht, nach der er wächst; die Demo vergleicht drei Regeln.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/galton-watson-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
 st.info("**Kernbotschaft.** " + EV.kernbotschaft())
 
 with st.expander("So funktioniert der Verzweigungsprozess", expanded=True):
@@ -325,6 +340,30 @@ st.markdown(
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/galton-watson-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben ist eine Verteilung $p = (p_0, p_1, \dots)$ der Kinderzahl mit Mittel $m$ und Varianz $\sigma^2$; ein Prozess $Z_0 = 1$, $Z_{g+1} = \sum_{i=1}^{Z_g} \xi_{g,i}$ mit unabhängigen $\xi_{g,i} \sim p$. Gesucht sind die Aussterbewahrscheinlichkeit $q$ und die Höhe von Zufallsbäumen nach drei Erzeugungsregeln.
+
+| Symbol | Bedeutung |
+|---|---|
+| $p_k$ | Wahrscheinlichkeit, dass ein Individuum genau $k$ Kinder bekommt |
+| $m$, $\sigma^2$ | Mittel und Varianz der Kinderzahl |
+| $Z_g$ | Zahl der Individuen in Generation $g$ ($Z_0 = 1$) |
+| $f(s)$ | erzeugende Funktion der Kinderzahl |
+| $f^g$ | $g$-fache Anwendung von $f$ |
+| $q$ | Aussterbewahrscheinlichkeit |
+| $C$, $G$ | Abbruchgrenze „überlebt“ und Generationsgrenze der Simulation |
+| $R$ | Zahl der simulierten Prozesse |
+| $\hat q$, $\mathrm{SE}$, $z$ | Anteil der ausgestorbenen Prozesse in der Simulation, sein Standardfehler und die Abweichung vom wahren $q$ in Standardfehlern |
+| $N$, $\mu$ | Gesamtgröße des Prozesses (alle Individuen über alle Generationen) und Mittel der Poisson-Verteilung dabei |
+| $H_n$ | harmonische Zahl |
+| $T_h$ | erzeugende Funktion der Wurzelbäume mit Höhe höchstens $h$ (ihre Variable heißt dort ebenfalls $z$, ist aber nicht die Abweichung oben) |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/galton-watson-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Gegeben:** eine Verteilung $p = (p_0, p_1, \dots)$ der Kinderzahl mit Mittel $m = \sum_k k\,p_k$ und Varianz $\sigma^2$; ein Prozess $Z_0 = 1$, $Z_{g+1} = \sum_{i=1}^{Z_g} \xi_{g,i}$ mit unabhängigen $\xi_{g,i} \sim p$.
@@ -367,6 +406,8 @@ $$P(N = n) = \frac{e^{-\mu n} (\mu n)^{n-1}}{n!}, \qquad \mathbb{E}[\min(N, C)] 
 **Höhe gleichverteilter beschrifteter Wurzelbäume** (eigene Rechnung über die erzeugende Funktion; $n \le 300$):
 
 $$T_0(z) = z, \qquad T_h(z) = z\, e^{T_{h-1}(z)}, \qquad P(\text{Höhe} \le h) = \frac{n!\,[z^n]\,T_h(z)}{n^{\,n-1}} .$$
+
+Der Nenner $n^{n-1}$ zählt Wurzelbäume (jeder der $n^{n-2}$ beschrifteten Bäume mit $n$ möglichen Wurzeln); bei fester Wurzel, wie in Experiment 4, sind es $n^{n-2}$ Bäume. Beides gibt dieselbe Höhenverteilung, weil sie nicht vom Namen der Wurzel abhängt (in den Tests geprüft).
 
 **Rekursiver Baum:** Knoten $i$ hängt an einen gleichverteilt gewählten Knoten aus $\{0, \dots, i-1\}$; die mittlere Tiefe eines Knotens und der Blattanteil sind
 

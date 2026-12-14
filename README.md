@@ -8,7 +8,7 @@ Interaktive Konzept-Demo zum **Verzweigungsprozess** (englisch Galton–Watson p
 
 **Stirbt der Prozess aus, und wie hoch wird ein „Zufallsbaum“?** Antwort in einem Absatz (gemessen, Zählweise: Wurzelbäume mit beschrifteten Knoten, ein Individuum in Generation 0):
 
-Bei gleichem Mittel 1,2 stirbt der Prozess mit Wahrscheinlichkeit 44 % bis 83 % aus, je nach Verteilung der Kinderzahl (vier Verteilungen); mit „kein Individuum kinderlos“ nie. Und ein „Zufallsbaum“ ohne Regel hat keine Höhe: bei 100.000 Knoten ist der gleichverteilte beschriftete Baum im Mittel etwa 760 bis 790 hoch (Stichprobe 764 ± 14,5), der rekursive 25,5, bei 100 Knoten nur das 2,5-Fache.
+Bei gleichem Mittel 1,2 stirbt der Prozess mit Wahrscheinlichkeit 44 % bis 83 % aus, je nach Verteilung der Kinderzahl (vier Verteilungen); mit „kein Individuum kinderlos“ nie. Und ein „Zufallsbaum“ ohne Regel hat keine Höhe: bei 100.000 Knoten ist der gleichverteilte beschriftete Baum im Mittel 764 hoch (Stichprobenmittel, Standardfehler 14,5), der rekursive 25,5, bei 100 Knoten nur das 2,5-Fache.
 
 Was die Aussage **nicht** sagt: nichts über Prozesse mit mehreren Typen oder abhängigen Kinderzahlen, nichts über andere Bäume als die drei Regeln, und die Höhenzahlen gelten für diese Regeln, nicht für „Bäume im Allgemeinen“.
 
@@ -26,7 +26,7 @@ Zufall: ein exakt festgelegter SplitMix64 (`gwa_rng.py`, Kopie der Vorlage, per 
 
 ## Befunde (gemessen, keine Behauptungen)
 
-Jede Zahl steht in `tests/test_claims.py` nachgerechnet. Zähleinheit je Befund in der Zeile.
+Die Zahlen dieser Tabelle prüft `tests/test_claims.py`: wo es einen anderen Rechenweg gibt, auf diesem (z. B. Halbierung statt Iteration), sonst nur als Abgleich mit den Summen der eingefrorenen Tabellen und mit dem Wortlaut; der Test beweist also die Zahl nicht in jedem Fall unabhängig von der Demo. Zähleinheit je Befund in der Zeile.
 
 | Frage | Befund (Voraussetzung) |
 |---|---|
@@ -34,7 +34,7 @@ Jede Zahl steht in `tests/test_claims.py` nachgerechnet. Zähleinheit je Befund 
 | Reicht das Mittel? | Bei Mittel 1,2 ist q für Poisson 0,686, Binomial(2) 0,444, Binomial(3) 0,557, Geometrisch 0,833 (exakt 4/9 und 5/6 bei den zwei geschlossenen Fällen): Spanne 0,444 bis 0,833 **in diesen vier Verteilungen**. Ohne Kinderlose (0 / 80 / 20 % auf 0 / 1 / 2 Kinder) ist q = 0, und „0 oder 100 Kinder“ mit P(100) = 0,012 hat ebenfalls Mittel 1,2 und q = 0,9962. „0 oder 100 Kinder je 1/2“ hat Mittel 50 und q = 0,5000 (\|z\| = 0,76). |
 | Unterkritisch | Bei Poisson(0,9) sind in 20.000 Läufen alle 20.000 bis Generation 400 ausgestorben (Anteil 1,0000); q = 1 ist hier trivial. Die Zahl 0,990 des Plans gilt nur für den kritischen Fall (Mittel 1). |
 | Nahe am Kritischen | Poisson 1,2 / 1,1 / 1,05 / 1,02 / 1,01: q = 0,686 / 0,824 / 0,906 / 0,961 / 0,980; Abbruchgrenze C = 37 / 72 / 141 / 348 / 694, Generationsgrenze G = 400 / 400 / 800 / 2.000 / 4.000; alle \|z\| ≤ 0,80, 0 unentschieden. |
-| Kritischer Fall | Poisson(1): f⁵(0) = 0,7319, f²⁰⁰(0) = 0,9902, f¹⁰⁰⁰(0) = 0,9980; eine Simulation bis G = 200 kann nur etwa 99,0 % ausgestorben zeigen, obwohl q = 1 ist. Der Anteil, der noch lebt, mal kσ²/2 liegt bei k = 100 und 1.000 unter 1 (0,968 und 0,996 bei Poisson(1); 0,931 und 0,990 bei Binomial(2; 1/2); 0,990 und 0,999 bei Geometrisch(1/2)), nähert sich also von unten; ob und wie weit er 1 erreicht, ist Literatur (Lesestufe K), nicht gemessen. 5 Wiederholungen mit je 20.000 Läufen stimmen mit dem exakten f^k(0) überein. |
+| Kritischer Fall | Poisson(1): f⁵(0) = 0,7319, f²⁰⁰(0) = 0,9902, f¹⁰⁰⁰(0) = 0,9980; eine Simulation bis G = 200 kann nur etwa 99,0 % ausgestorben zeigen, obwohl q = 1 ist. Der Anteil, der noch lebt, mal kσ²/2 liegt bei k = 100 und 1.000 unter 1 (0,968 und 0,996 bei Poisson(1); 0,931 und 0,990 bei Binomial(2; 1/2); 0,990 und 0,999 bei Geometrisch(1/2)), ist also bei k = 1.000 näher an 1 als bei k = 100 (nur diese zwei Werte von k gemessen); ob und wie weit er 1 erreicht, ist Literatur (Lesestufe K), nicht gemessen. 5 Wiederholungen mit je 20.000 Läufen stimmen mit dem exakten f^k(0) überein. |
 | Wie hoch sind Zufallsbäume? | Mittlere Höhe in Kanten ab der Wurzel, eingefrorene Tabelle: gleichverteilt n = 100: 21,5 (SE 0,25), 1.000: 75,7 (0,96), 10.000: 243,8 (3,9), 100.000: 764,0 (SE 14,5); rekursiv n = 100: 8,52, 1.000: 13,9, 10.000: 19,6, 100.000: 25,50 (SE 0,12), 1.000.000: 31,6 (SE 0,28); bevorzugt n = 100: 6,32, 100.000: 17,46, 1.000.000: 21,2. Bei n = 100.000 ist gleichverteilt das 30,0-Fache (SE 0,6) von rekursiv, bei n = 100 das 2,52-Fache (SE 0,03). |
 | Exakte Höhe gleichverteilter Bäume | E[Höhe] = 21,7956 bei n = 100 und 39,9594 bei n = 300 (erzeugende Funktionen, in der Demo bis n = 300 gerechnet); die Stichprobe n = 100 liegt 1,2 Standardfehler darunter (21,50). Verhältnis zu √(2πn): 0,870 (n = 100), 0,920 (n = 300); die Stichprobe bei n = 100.000 gibt 0,964 (SE 0,018), bei rekursiv Höhe ÷ (e·ln n) 0,68 (n = 100) bis 0,84 (n = 10⁶). Die Konstanten sind Literaturaussagen. Der exakte Quotient steigt mit n; bei rekursiv steigen auch die Stichproben-Quotienten (0,68 / 0,74 / 0,78 / 0,81 / 0,84 für n = 100 bis 10⁶), bei gleichverteilt (0,858 / 0,954 / 0,973 / 0,964 für n = 100 bis 100.000) nicht durchgehend: der Rückgang von 0,973 auf 0,964 liegt innerhalb der Standardfehler. Alle gemessenen Quotienten liegen unter 1. |
 | Blätter und Tiefe | Blattanteil: rekursiv 0,500 (exakt 1/2), gleichverteilt 0,368 bei n ≥ 1.000 (exakt (n−1)(1−1/n)^(n−2)/n, gegen 1/e), bevorzugt 0,667 bei n = 10⁶ (Messung, ohne Formel in der Demo). Mittlere Tiefe rekursiv H_n − 1: bei n = 100 Stichprobe 4,21, exakt 4,19. |
@@ -44,16 +44,16 @@ Jede Zahl steht in `tests/test_claims.py` nachgerechnet. Zähleinheit je Befund 
 
 ## Befunde und Korrekturen gegenüber dem Plan
 
-* **Kritisch gegen unterkritisch (A3-A1):** „99,0 %“ gilt nur bei Mittel genau 1 und G = 200; unterkritisch zeigt die Simulation 1,0000. Beides steht getrennt in der App.
-* **Spanne 0,444 bis 0,833 (A3-B1):** gilt für die vier gezeigten Verteilungen mit Mittel 1,2, nicht für „jede Verteilung“; Gegenbeispiele „kein Individuum kinderlos“ (q = 0) und „0 oder 100 Kinder“ (Mittel 1,2: 0,9962) stehen daneben.
-* **Zahl der Verteilungen (A3-B2):** sieben Verteilungen mit m > 1, nicht neun; die Fälle Poisson(0,9) und P(1) = 1 haben q = 1 bzw. q = 0 und kein z.
-* **Gesamtgröße (A3-B3):** 8,51 / 10,00 / 10,00 (Poisson 0,9) und die Falle des kritischen Falls stehen im Reiter „Gesamtgröße“.
-* **Höhe und √(2πn) (A3-B4):** keine „Konstante 30,6“: gemessen 30,0 (SE 0,6) bei 100.000 Knoten und 2,52 (SE 0,03) bei 100 Knoten (Plan 30,6 und 2,56); der exakte Quotient zu √(2πn) steigt (0,870 bei n = 100, 0,920 bei n = 300), ohne dass die Demo den Grenzwert misst; die Stichproben-Quotienten steigen nicht durchgehend (siehe Befunde).
-* **Blockzufall (A3-B5):** die Vorlage hat keinen vektorisierten SplitMix64; `gwa_block.py` ist eine eigene Fassung mit Gleichheitstest gegen die Vorlage, die Vorlage bleibt unverändert.
-* **Literaturkonstanten nur bei der passenden Regel (A3-B7):** „÷ √(2πn)“ nur bei gleichverteilt, „÷ (e·ln n)“ nur bei rekursiv, sonst „–“.
-* **Wortlaut des kritischen Falls (A3-B8):** die Simulation „misst nur P(ausgestorben bis Generation G)“ und kann ein späteres Aussterben nicht sehen; kein „kann 1 nicht von 0,99 unterscheiden“.
-* **Dieselbe Höhenverteilung (A3-B9):** „bedingter Poisson(1)-Baum hat dieselbe Höhenverteilung wie der gleichverteilte beschriftete Baum“ (nachgerechnet für n = 3 bis 7), nicht „ist derselbe Baum“.
-* **Abgrenzung zu A1 (A3-B10):** der rekursive Baum („Zufallsanhängen“ in A1) kommt hier als Erzeugungsregel mit seiner Höhe; seine Erreichbarkeit (24 von 125 Bäumen bei n = 5) steht in A1.
+* **Kritisch gegen unterkritisch:** „99,0 %“ gilt nur bei Mittel genau 1 und G = 200; unterkritisch zeigt die Simulation 1,0000. Beides steht getrennt in der App.
+* **Spanne 0,444 bis 0,833:** gilt für die vier gezeigten Verteilungen mit Mittel 1,2, nicht für „jede Verteilung“; Gegenbeispiele „kein Individuum kinderlos“ (q = 0) und „0 oder 100 Kinder“ (Mittel 1,2: 0,9962) stehen daneben.
+* **Zahl der Verteilungen:** sieben Verteilungen mit m > 1, nicht neun; die Fälle Poisson(0,9) und P(1) = 1 haben q = 1 bzw. q = 0 und kein z.
+* **Gesamtgröße:** 8,51 / 10,00 / 10,00 (Poisson 0,9) und die Falle des kritischen Falls stehen im Reiter „Gesamtgröße“.
+* **Höhe und √(2πn):** keine „Konstante 30,6“: gemessen 30,0 (SE 0,6) bei 100.000 Knoten und 2,52 (SE 0,03) bei 100 Knoten (Plan 30,6 und 2,56); der exakte Quotient zu √(2πn) steigt (0,870 bei n = 100, 0,920 bei n = 300), ohne dass die Demo den Grenzwert misst; die Stichproben-Quotienten steigen nicht durchgehend (siehe Befunde).
+* **Blockzufall:** die Vorlage hat keinen vektorisierten SplitMix64; `gwa_block.py` ist eine eigene Fassung mit Gleichheitstest gegen die Vorlage, die Vorlage bleibt unverändert.
+* **Literaturkonstanten nur bei der passenden Regel:** „÷ √(2πn)“ nur bei gleichverteilt, „÷ (e·ln n)“ nur bei rekursiv, sonst „–“.
+* **Wortlaut des kritischen Falls:** die Simulation „misst nur P(ausgestorben bis Generation G)“ und kann ein späteres Aussterben nicht sehen; kein „kann 1 nicht von 0,99 unterscheiden“.
+* **Dieselbe Höhenverteilung:** „bedingter Poisson(1)-Baum hat dieselbe Höhenverteilung wie der gleichverteilte beschriftete Baum“ (nachgerechnet für n = 3 bis 7), nicht „ist derselbe Baum“.
+* **Abgrenzung zu A1:** der rekursive Baum („Zufallsanhängen“ in A1) kommt hier als Erzeugungsregel mit seiner Höhe; seine Erreichbarkeit (24 von 125 Bäumen bei n = 5) steht in A1.
 
 ## Ehrliche Grenzen
 
@@ -71,7 +71,7 @@ Die Suite hat **366 Tests**.
 
 - **Kern:** Handbeispiel (0,1 / 0,6 / 0,3) von Hand gerechnet (`tests/conftest.py`): q = 1/3, f(0) = 1/10, f²(0) = 163/1000; Fehlerfinder „q = 1/m“, „Start bei 1“, „Tiefe ab 1“, „Elternwahl inklusive sich selbst“; Randfälle (n = 1, 2, 3; R = 1; P(0) = 1; P(1) = 1; m = 1 genau; Rundung der eigenen Verteilung).
 - **Orakel:** `tests/test_oracle_galton_watson.py`: Lambert-W (scipy), brentq, Polynomwurzeln (numpy), Vorwärtsfaltung der Generationen in Brüchen, skalare Neuumsetzung der Simulation mit derselben Zufallsfolge, Aufzählung aller Bäume (zwei Wege), Łukasiewicz-Folgen, Borel-Verteilung, Katalan-Zahlen, erzeugende Funktion der Höhe (scipy und networkx mit importorskip).
-- **Zahlen:** `tests/test_claims.py` rechnet jede Zahl dieses README und der App nach; `tools/gwa_make_tables.py --check` wird in `tests/test_tools.py` ausgeführt.
+- **Zahlen:** `tests/test_claims.py` prüft die Zahlen dieser README und der App (soweit möglich auf anderem Rechenweg als die Demo, sonst als Abgleich mit den Tabellensummen und dem Wortlaut); `tools/gwa_make_tables.py --check` wird in `tests/test_tools.py` ausgeführt.
 - **Verdikte** an von Hand gesetzten Werten (`tests/test_verdicts.py`), **Presets** (jedes zeigt, was sein Name sagt, mindestens eins ohne Effekt), **Layout** (Schnellstart oben, aktives Preset hervorgehoben), **AppTest** (Standard, jedes Preset, jeder Regler am Rand, jede Auswahl), Footer, Laufzeit-Importe, Zufallsquelle per Hash, Kopier-Test des Prüfer-Dekoders.
 
 ## Dateistruktur

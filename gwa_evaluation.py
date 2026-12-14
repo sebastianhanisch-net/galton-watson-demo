@@ -444,5 +444,5 @@ def kernbotschaft() -> str:
     r2 = next(x for x in zeilen if x["modell"] == "rekursiv" and x["n"] == 100)
     f2, _ = M.quotient_se(g2["hoehe"], g2["hoehe_se"], r2["hoehe"], r2["hoehe_se"])
     return (f"Bei gleichem Mittel 1,2 stirbt der Prozess mit Wahrscheinlichkeit {prozent(lo, 0)} bis {prozent(hi, 0)} aus, je nach Verteilung der Kinderzahl (vier Verteilungen); "
-            f"mit „kein Individuum kinderlos“ nie. Und ein „Zufallsbaum“ ohne Regel hat keine Höhe: bei 100.000 Knoten ist der gleichverteilte beschriftete Baum im Mittel etwa 760 bis 790 hoch (Stichprobe {dz(g5['hoehe'], 0)} ± {dz(g5['hoehe_se'], 1)}), "
+            f"mit „kein Individuum kinderlos“ nie. Und ein „Zufallsbaum“ ohne Regel hat keine Höhe: bei 100.000 Knoten ist der gleichverteilte beschriftete Baum im Mittel {dz(g5['hoehe'], 0)} hoch (Stichprobenmittel, Standardfehler {dz(g5['hoehe_se'], 1)}), "
             f"der rekursive {dz(r5['hoehe'], 1)}, bei 100 Knoten nur das {dz(f2, 1)}-Fache.")

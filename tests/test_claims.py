@@ -190,7 +190,8 @@ def test_verhaeltnis_gleichverteilt_zu_rekursiv_mit_standardfehler():
     assert "das 30,0-Fache (SE 0,6) von rekursiv, bei n = 100 das 2,52-Fache (SE 0,03)" in README
     assert 29.0 < f5 < 31.0 and "etwa das Dreißigfache" in APP and dz(f2, 1) == "2,5" and "nur das 2,5-Fache" in README
     k = EV.kernbotschaft()
-    assert "etwa 760 bis 790 hoch (Stichprobe 764 ± 14,5), der rekursive 25,5" in k and "das 2,5-Fache" in k
+    assert "im Mittel 764 hoch (Stichprobenmittel, Standardfehler 14,5), der rekursive 25,5" in k and "das 2,5-Fache" in k
+    assert "760 bis 790" not in k and "±" not in k
 
 
 def test_exakte_hoehe_und_quotienten_zu_den_literaturkonstanten():
