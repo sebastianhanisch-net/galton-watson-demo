@@ -30,7 +30,7 @@ def pruefe_code(code, n):
 def decode_zeiger(code, n):
     """Zeigerfassung: ein Zeiger läuft nur aufwärts, ein neues Blatt unterhalb des Zeigers wird sofort weiterverwendet. Gibt (Kanten, Zugriffe auf das Gradfeld) zurück.
 
-    Bekanntes Verfahren (Quelle nur Lesestufe S: Paulden und Smith 2007), hier selbst umgesetzt; die Zählung am Handbeispiel (3,3,4,4): 27 Zugriffe = 6n-9."""
+    Eigene Umsetzung; die Zählung am Handbeispiel (3,3,4,4): 27 Zugriffe = 6n-9."""
     if n == 1:
         return frozenset(), 0
     pruefe_code(code, n)

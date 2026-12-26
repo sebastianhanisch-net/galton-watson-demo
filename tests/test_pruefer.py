@@ -11,7 +11,7 @@ import gwa_pruefer as G
 from gwa_rng import SplitMix64
 
 # SHA-256 des Quelltexts von norm, pruefe_code und decode_zeiger (gleich dem Hash der Funktionen in pruefer-code-demo/prc_baum.py und prc_codec.py; Zeilenenden normalisiert).
-KOPIE_SHA256 = "d4420ee97e4ea862a25f37e6ae1dc1502ac670a91406b47b4f3c7e3eeb3ababd"
+KOPIE_SHA256 = "2ebd97dcef4758d6373cc888752847c301d2c3e7aa9f3f3404e402ae1d3eb3f1"
 
 
 def test_kopier_test_decode_zeiger_ist_wie_in_a1():

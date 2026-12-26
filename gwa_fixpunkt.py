@@ -1,7 +1,7 @@
 """Aussterbewahrscheinlichkeit q eines Verzweigungsprozesses: die kleinste Lösung von f(s) = s in [0, 1].
 
 Verfahren (Iteration, englisch fixed-point iteration): s₀ = 0, s_{k+1} = f(s_k). Die Folge steigt monoton und bleibt unter q; f^k(0) = P(Generation k ist leer).
-Sätze (Lehrbuch, aus der Literatur; die Demo misst sie nur): bei m ≤ 1 ist q = 1, außer P(1) = 1 (dann stirbt nie jemand aus, q = 0); bei m > 1 ist q < 1; bei p₀ = 0 ist q = 0.
+Sätze (Lyons und Peres, Folgerung 5.3 und Satz 5.4; die Demo misst sie nur): bei m ≤ 1 ist q = 1, außer P(1) = 1 (dann stirbt nie jemand aus, q = 0); bei m > 1 ist q < 1; bei p₀ = 0 ist q = 0.
 Konvention: Z₀ = 1, ein Typ, unabhängige gleichverteilte Kinderzahlen."""
 
 import math

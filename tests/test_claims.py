@@ -136,7 +136,7 @@ def test_kritisch_anteil_mal_k_sigma_quadrat_halbe_unter_eins():
         werte = [(1.0 - _iterieren(f, kk)) * kk * sigma2 / 2.0 for kk in (100, 1000)]
         assert all(w < 1.0 for w in werte)
         assert f"{dz(werte[0], 3)} und {dz(werte[1], 3)}" in text[k] and text[k] in README
-    assert "unter 1" in README and "ob und wie weit er 1 erreicht, ist Literatur (Lesestufe K), nicht gemessen" in README
+    assert "unter 1" in README and "dass er mit wachsendem k gegen 1 strebt, ist Kolmogorovs Abschätzung (Lyons und Peres, Satz 12.7 (i)), nicht gemessen" in README
 
 
 def test_kritisch_simulation_stimmt_mit_exakt_ueberein():

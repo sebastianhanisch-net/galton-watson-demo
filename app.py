@@ -213,8 +213,8 @@ st.plotly_chart(V.build_kritisch(kr.ks, kr.exakt_leben, kr.sim_leben, kr.naeheru
 kind, text = EV.verdict_kritisch(kr)
 getattr(st, kind)(text)
 q11 = fixpunkt(VT.poisson(1.1)).q
-st.caption(f"Gegenfall: bei Mittel 1,1 (Poisson) ist q = {EV.dz(q11, 4)} < 1, dort misst die Simulation tatsächlich q (Experiment 1). Die Näherung 2/(σ² k) für den Anteil, der noch lebt, ist eine Aussage aus der Literatur "
-           "(Lesestufe K, Kolmogorov 1938); die Demo zeigt sie nur im Bild.")
+st.caption(f"Gegenfall: bei Mittel 1,1 (Poisson) ist q = {EV.dz(q11, 4)} < 1, dort misst die Simulation tatsächlich q (Experiment 1). Die Näherung 2/(σ² k) für den Anteil, der noch lebt, ist Kolmogorovs Abschätzung "
+           "(Lyons und Peres, Satz 12.7 (i)); die Demo beweist sie nicht.")
 st.markdown("**Eingefrorene Tabelle** (5 Wiederholungen mit je 20.000 Läufen, G = 1.000; `tools/gwa_make_tables.py`):")
 st.dataframe(
     [{"Verteilung": z["name"], "σ²": EV.dz(z["varianz"], 2),
@@ -265,7 +265,7 @@ st.dataframe(
       "mittlere Tiefe": EV.dz(z["tiefe"], 2), "Blattanteil": EV.dz(z["blattanteil"], 4), "Quotient zur Literaturkonstante": _quotient(z)} for z in raster],
     hide_index=True, width="stretch",
 )
-st.caption("Der Quotient steht nur bei der Regel, zu der die Konstante gehört (√(2πn) für gleichverteilt, e·ln n für rekursiv; beide aus der Literatur, Lesestufe K bzw. S); er ist keine Messung der Konstante. "
+st.caption("Der Quotient steht nur bei der Regel, zu der die Konstante gehört (√(2πn) für gleichverteilt, e·ln n für rekursiv; beide aus der Literatur: Rényi und Szekeres bzw. Pittel, Quellen im 📐-Abschnitt); er ist keine Messung der Konstante. "
            "Bei rekursiv steigt er mit n; bei gleichverteilt steigt nur der exakte Wert, die Stichproben-Quotienten schwanken im Rahmen ihrer Standardfehler; wo er endet, misst die Demo nicht. Für die bevorzugte Anlagerung zeigt die Demo nur Höhe, mittlere Tiefe und Blattanteil, keine Gradverteilung.")
 
 st.markdown("---")
@@ -313,7 +313,7 @@ if g.sim is None:
 kind, text = EV.verdict_gesamt(g)
 getattr(st, kind)(text)
 st.markdown("**Brücke zum Zufallsgraphen:** Ist die Kinderzahl Poisson(c), dann ist S = 1 − q die Lösung von S = 1 − e^(−cS). Für den Zufallsgraphen G(n, c/n) ist S bei n → ∞ der Anteil der Knoten in der größten Komponente "
-            "(Aussage aus der Literatur, Lesestufe K; die Demo `zufallsgraph-demo` ist nur genannt).")
+            "(van der Hofstad, Band 1, Satz 4.8; die Demo `zufallsgraph-demo` ist nur genannt).")
 st.dataframe([{"c": EV.dz(c, 1), "S = 1 − q": EV.prozent(EV.riesenkomponente(c))} for c in (1.5, 2.0, 3.0)], hide_index=True, width="stretch")
 
 st.markdown("---")
@@ -331,7 +331,7 @@ st.markdown(
 | **Die Abbruchgrenze C entscheidet „überlebt“.** Sie ist nur mit Wahrscheinlichkeit q^C ≤ 10⁻⁶ falsch. | Prozesse, die bis G weder aussterben noch C erreichen, bleiben unentschieden und werden gezählt. | Experiment 1 (Zahl der Unentschiedenen angezeigt). |
 | **Nahe m = 1 läuft die Simulation schnell.** Sie braucht etwa 40/(m−1) Generationen. | Zwischen 1 und 1,005 wird die Live-Simulation abgelehnt; die Tabelle zeigt m = 1,01. | Experiment 1 und eingefrorene Tabelle. |
 | **„Zufallsbaum“ meint einen Baum.** Es meint ohne Regel nichts. | Die mittlere Höhe bei 100.000 Knoten unterscheidet sich zwischen gleichverteilt und rekursiv um etwa das Dreißigfache. | Experiment 4, eingefrorene Tabelle. |
-| **Die Konstanten √(2πn) und e·ln n sind gemessen.** Sie sind Literaturaussagen. | Der Quotient steht nur bei der passenden Regel und ist keine Messung der Konstante; in allen gemessenen Zellen liegt er unter 1. | Experiment 4 (Lesestufe K bzw. S). |
+| **Die Konstanten √(2πn) und e·ln n sind gemessen.** Sie sind Literaturaussagen. | Der Quotient steht nur bei der passenden Regel und ist keine Messung der Konstante; in allen gemessenen Zellen liegt er unter 1. | Experiment 4; Literatur im 📐-Abschnitt. |
 | **Bedingte Poisson(1)-Bäume sind für alle n gleichverteilt beschriftet.** Bewiesen ist das in der Literatur; die Demo rechnet n = 3 bis 7 nach. | Für andere Kinderzahl-Verteilungen entstehen andere Bäume (nicht gemessen). | Experiment 5, Aufzählung. |
 | **Bevorzugte Anlagerung ist vollständig gezeigt.** Es gibt nur Höhe, mittlere Tiefe und Blattanteil. | Keine Gradverteilung, keine Koaleszenz (Stoff eines anderen Stücks der Linie). | Nicht gebaut. |
 """
@@ -379,7 +379,7 @@ with st.expander("📐 Mathematische Formulierung"):
 | $N$ | Gesamtgröße des Prozesses |
 | $H_n$ | harmonische Zahl; $T_h$ erzeugende Funktion der Wurzelbäume mit Höhe höchstens $h$ |
 
-**Erzeugende Funktion und Aussterben** (Lehrbuchsätze, aus der Literatur; die Demo misst sie nur):
+**Erzeugende Funktion und Aussterben** (Lyons und Peres, Folgerung 5.3 und Satz 5.4; die Demo misst sie nur):
 
 $$f(s) = \sum_{k \ge 0} p_k\, s^k, \qquad P(Z_g = 0) = f^g(0), \qquad q = \lim_{g \to \infty} f^g(0) = \min\{s \in [0,1] : f(s) = s\} .$$
 
@@ -395,7 +395,7 @@ $$C = \left\lceil \frac{\ln 10^{-6}}{\ln q} \right\rceil, \qquad G = \max\left(4
 
 $$\mathrm{SE} = \sqrt{\frac{q(1-q)}{R}}, \qquad z = \frac{\hat q - q}{\mathrm{SE}} .$$
 
-**Kritischer Fall** $m = 1$ (Näherung, Literatur Lesestufe K, nicht von der Demo bewiesen):
+**Kritischer Fall** $m = 1$ mit Varianz $\sigma^2 > 0$ (Näherung nach Kolmogorov, Lyons und Peres, Satz 12.7 (i); nicht von der Demo bewiesen):
 
 $$P(Z_k > 0) \approx \frac{2}{\sigma^2 k} .$$
 
@@ -415,8 +415,9 @@ $$\mathbb{E}[\text{mittlere Tiefe}] = H_n - 1, \qquad \mathbb{E}[\text{Blattante
 
 **Poisson(1) bedingt auf $N = n$:** ein ebener Baum mit den Kinderzahlen $k_1, \dots, k_n$ hat das Gewicht $\prod_i 1/k_i!$; die Höhenverteilung entspricht der des gleichverteilten beschrifteten Baums (Aufzählung $n = 3$ bis $7$).
 
-**Literatur** (aus der Literatur, nur Zusammenfassungen oder Suchtreffer gelesen, vor einer Veröffentlichung am Original zu prüfen): Galton und Watson (1875) zum Aussterben von Familiennamen; Kolmogorov (1938) zum kritischen Fall;
-Rényi und Szekeres (1967) zur Höhe gleichverteilter beschrifteter Bäume ($\sqrt{2\pi n}$); Pittel (1994) zur Höhe rekursiver Bäume ($e \ln n$); Aldous (1991 bis 1993) und Janson zu bedingten Galton–Watson-Bäumen.
+**Literatur:** Lyons und Peres, *Probability on Trees and Networks*, Folgerung 5.3 und Satz 5.4 (Aussterben), Satz 12.7 (i) (kritischer Fall); Grinstead und Snell, *Introduction to Probability*, Abschnitt 10.2 (Galton stellte 1873 die Frage nach dem Aussterben von Familiennamen);
+Rényi und Szekeres (1967) zur Höhe gleichverteilter beschrifteter Bäume ($\sqrt{2\pi n}$); Pittel (1994) zur Höhe rekursiver Bäume ($e \ln n$), zitiert nach Devroye, Fawzi und Fraiman (arXiv 1210.7168); Janson (arXiv 1112.0510), Beispiel 9.2 (bedingte Bäume) und Gleichung (11.28) (Borel-Verteilung);
+van der Hofstad, *Random Graphs and Complex Networks*, Band 1, Satz 4.8 (Riesenkomponente).
 Die Messungen, die Simulationsregel und die Aufzählungen dieser Demo sind eigene Umsetzungen.
         """
     )
